@@ -39,8 +39,9 @@ export function Home({ initialCode, onEnter }: Props) {
   return (
     <main className="home">
       <div className="art">
-        <img src="/art/star.png" alt="" width="1000" height="1000" />
+        <img src="/art/hero.png" alt="" width="1000" height="1000" />
       </div>
+      <div className="panel">
       <div className="intro">
         <h1 className="display">
           2026
@@ -81,14 +82,14 @@ export function Home({ initialCode, onEnter }: Props) {
           <button
             type="button"
             className="linkbtn"
-            disabled={busy || name.trim().length === 0}
-            onClick={() => void run(() => api.demo(name.trim()))}
-            title={name.trim() ? "" : "Enter your name first"}
+            disabled={busy}
+            onClick={() => void run(() => api.demo(name.trim() || "Guest"))}
           >
             Try it with a sample team
           </button>
         </p>
       </form>
+      </div>
     </main>
   );
 }

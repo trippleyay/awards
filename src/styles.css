@@ -93,16 +93,15 @@ textarea.input { resize: none; min-height: 132px; line-height: 1.4; }
 .notice { padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); font-size: 15px; }
 
 /* Home */
-.home { display: grid; gap: 28px; align-items: center; width: 100%; max-width: 480px; }
-.home .art { position: relative; justify-self: center; width: min(78vw, 340px); }
-.home .art img { width: 100%; height: auto; display: block; filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.5)); }
+.home { display: grid; gap: 20px; align-items: center; width: 100%; max-width: 480px; }
+.home .art { justify-self: center; width: min(86vw, 380px); }
+.home .art img { width: 100%; height: auto; display: block; filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45)); }
+.home .panel { display: grid; gap: 24px; }
 .home .intro { display: grid; gap: 14px; }
 @media (min-width: 900px) {
   .app { justify-content: center; }
-  .home { max-width: 1040px; grid-template-columns: 1.1fr 0.9fr; gap: 64px; }
-  .home .art { width: min(100%, 460px); grid-column: 1; grid-row: 1 / span 2; }
-  .home .intro { grid-column: 2; }
-  .home .form { grid-column: 2; }
+  .home { max-width: 1080px; grid-template-columns: 1fr 440px; gap: 72px; }
+  .home .art { width: 100%; max-width: 540px; justify-self: end; }
 }
 
 /* Lobby */
