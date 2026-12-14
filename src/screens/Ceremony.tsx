@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { AwardView, RoomView } from "../../shared/types.ts";
 import { api } from "../api.ts";
-import { artFor } from "../art.ts";
+import { TROPHY } from "../art.ts";
 import { downloadAwardCard } from "../card.ts";
 
 interface Props {
@@ -24,11 +24,11 @@ export function Ceremony({ room, meId, token, onRoom, onLeave }: Props) {
   const isHost = room.hostId === meId;
   const total = awards.length;
 
-  async function save(a: AwardView, index: number) {
+  async function save(a: AwardView) {
     setBusy(a.memberId);
     setError(null);
     try {
-      await downloadAwardCard(a, room.teamName, artFor(index));
+      await downloadAwardCard(a, room.teamName, TROPHY);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not create the card");
     } finally {
@@ -52,7 +52,7 @@ export function Ceremony({ room, meId, token, onRoom, onLeave }: Props) {
     return (
       <main className="col stage">
         <div className="trophy" style={{ marginBottom: 0 }}>
-          <img src={artFor(0)} alt="" />
+          <img src={TROPHY} alt="" />
         </div>
         <h1 className="display" style={{ marginTop: 8 }}>The awards are in</h1>
         <p className="lead" style={{ margin: "14px auto 24px" }}>
@@ -73,34 +73,38 @@ export function Ceremony({ room, meId, token, onRoom, onLeave }: Props) {
   const award = awards[step];
   if (award) {
     return (
-      <main className="col stage" key={award.memberId}>
+      <main className="col stage wide" key={award.memberId}>
         <div className="progress" aria-label={`Award ${step + 1} of ${total}`}>
           {awards.map((a, i) => (
             <i key={a.memberId} className={i <= step ? "on" : ""} />
           ))}
         </div>
-        <div className="trophy">
-          <img src={artFor(step)} alt="" />
-        </div>
-        <div className="glass award">
-          <div className="award-body">
-            {award.memberId === meId && <div className="you">That is you</div>}
-            <div className="for">The award goes to</div>
-            <div className="who">{award.name}</div>
-            <div className="title gold-text">{award.title}</div>
-            <hr />
-            <p className="citation">{award.citation}</p>
+        <div className="award-layout">
+          <div className="trophy">
+            <img src={TROPHY} alt="" />
+          </div>
+          <div className="award-side">
+            <div className="glass award">
+              <div className="award-body">
+                {award.memberId === meId && <div className="you">That is you</div>}
+                <div className="for">The award goes to</div>
+                <div className="who">{award.name}</div>
+                <div className="title gold-text">{award.title}</div>
+                <hr />
+                <p className="citation">{award.citation}</p>
+              </div>
+            </div>
+            <div className="row">
+              <button className="btn ghost small" onClick={() => void save(award)} disabled={busy !== null}>
+                {busy === award.memberId ? "Creating" : "Save card"}
+              </button>
+              <button className="btn" onClick={() => setStep(step + 1)}>
+                {step === total - 1 ? "See the recap" : "Next award"}
+              </button>
+            </div>
+            {error && <p className="error" role="alert">{error}</p>}
           </div>
         </div>
-        <div className="row">
-          <button className="btn ghost small" onClick={() => void save(award, step)} disabled={busy !== null}>
-            {busy === award.memberId ? "Creating" : "Save card"}
-          </button>
-          <button className="btn" onClick={() => setStep(step + 1)}>
-            {step === total - 1 ? "See the recap" : "Next award"}
-          </button>
-        </div>
-        {error && <p className="error" role="alert">{error}</p>}
       </main>
     );
   }
@@ -112,13 +116,13 @@ export function Ceremony({ room, meId, token, onRoom, onLeave }: Props) {
         {room.recap && <p className="lead" style={{ margin: "14px auto 0", maxWidth: "42ch" }}>{room.recap}</p>}
       </div>
       <div className="recap-list">
-        {awards.map((a, i) => (
+        {awards.map((a) => (
           <div className="recap-item glass" key={a.memberId}>
             <div>
               <b>{a.name}</b>
               <span>{a.title}</span>
             </div>
-            <button className="btn ghost small" onClick={() => void save(a, i)} disabled={busy !== null}>
+            <button className="btn ghost small" onClick={() => void save(a)} disabled={busy !== null}>
               {busy === a.memberId ? "Creating" : "Save card"}
             </button>
           </div>

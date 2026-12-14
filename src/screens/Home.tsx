@@ -38,8 +38,10 @@ export function Home({ initialCode, onEnter }: Props) {
 
   return (
     <main className="home">
-      <div className="art">
-        <img src="/art/hero.png" alt="" width="1000" height="1000" />
+      <div className="trophies" aria-hidden="true">
+        <img className="t-slab" src="/art/slab.png" alt="" />
+        <img className="t-gem" src="/art/gem.png" alt="" />
+        <img className="t-star" src="/art/star.png" alt="" />
       </div>
       <div className="panel">
       <div className="intro">

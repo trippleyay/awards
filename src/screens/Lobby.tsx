@@ -2,7 +2,7 @@ import { useState } from "react";
 import { MAX_REVEALS, MIN_MEMBERS_TO_REVEAL } from "../../shared/questions.ts";
 import type { RoomView } from "../../shared/types.ts";
 import { api, needsConfirm } from "../api.ts";
-import { artFor } from "../art.ts";
+import { TROPHY } from "../art.ts";
 
 interface Props {
   room: RoomView;
@@ -58,7 +58,7 @@ export function Lobby({ room, meId, token, onRoom, onAnswer, onLeave }: Props) {
       <main className="col">
         <div className="writing">
           <div className="trophy">
-            <img src={artFor(0)} alt="" />
+            <img src={TROPHY} alt="" />
           </div>
           <h2 className="display">Writing the awards</h2>
           <p className="muted" style={{ marginTop: 10 }}>This takes a few seconds.</p>
@@ -68,7 +68,7 @@ export function Lobby({ room, meId, token, onRoom, onAnswer, onLeave }: Props) {
   }
 
   return (
-    <main className="col">
+    <main className="col wide">
       <div className="topbar">
         <span className="muted">Room</span>
         <button className="linkbtn" onClick={onLeave}>
@@ -87,6 +87,8 @@ export function Lobby({ room, meId, token, onRoom, onAnswer, onLeave }: Props) {
           </button>
         </div>
 
+        <div className="lobby-grid">
+          <div>
         <div className="muted">
           {submitted} of {room.members.length} answered
         </div>
@@ -103,6 +105,8 @@ export function Lobby({ room, meId, token, onRoom, onAnswer, onLeave }: Props) {
           ))}
         </ul>
 
+          </div>
+          <div>
         <div className="stack">
           <button className={`btn${me?.submitted ? " ghost" : ""}`} onClick={onAnswer}>
             {me?.submitted ? "Edit my answers" : "Answer the questions"}
@@ -118,6 +122,8 @@ export function Lobby({ room, meId, token, onRoom, onAnswer, onLeave }: Props) {
           ) : (
             <p className="notice">The host reveals the awards when everyone is ready. This page updates by itself.</p>
           )}
+        </div>
+          </div>
         </div>
         {error && <p className="error" role="alert">{error}</p>}
       </div>

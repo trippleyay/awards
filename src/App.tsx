@@ -72,7 +72,7 @@ export function App() {
   return (
     <>
       <Aurora />
-      <div className="app">{view}</div>
+      <div className={session ? "app" : "app app-home"}>{view}</div>
     </>
   );
 }
