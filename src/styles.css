@@ -44,7 +44,8 @@ button { cursor: pointer; }
 @media (min-width: 900px) {
   .app { justify-content: center; }
   .col { max-width: 680px; }
-  .col.wide { max-width: min(1180px, 92vw); }
+  .col.wide { max-width: min(1040px, 92vw); }
+  .col.recap-page { max-width: min(1000px, 92vw); }
 }
 
 /* Glass */
@@ -145,18 +146,19 @@ textarea.input { resize: none; min-height: 132px; line-height: 1.4; }
 
 /* Ceremony */
 .award-layout { display: grid; gap: 0; }
+.stage .award-layout .trophy { margin-bottom: -28px; }
 .award-side { display: grid; gap: 4px; }
 @media (min-width: 900px) {
   .award-layout { grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 24px; }
-  .stage .trophy { width: min(100%, 460px); margin: 0; justify-self: center; }
-  .stage .trophy img { transform: scale(1.75); transform-origin: 50% 50%; }
+  .stage .award-layout .trophy { width: min(100%, 460px); margin: 0; justify-self: center; }
+  .stage .award-layout .trophy img { transform: scale(1.75); transform-origin: 50% 50%; }
   .award { padding: 48px 40px 32px; }
   .award .who { font-size: clamp(48px, 5vw, 76px); }
   .award .title { font-size: clamp(28px, 2.6vw, 38px); }
   .award .citation { font-size: 20px; }
 }
 .stage { text-align: center; }
-.stage .trophy { width: min(72vw, 300px); margin: 0 auto -28px; position: relative; z-index: 2; filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55)); animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+.stage .trophy { width: min(72vw, 300px); margin: 0 auto 20px; position: relative; z-index: 2; filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55)); animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
 .stage .trophy img { width: 100%; display: block; }
 .award { position: relative; padding: 40px 24px 26px; text-align: center; }
 .award .for { color: var(--muted); font-weight: 600; }
@@ -166,10 +168,12 @@ textarea.input { resize: none; min-height: 132px; line-height: 1.4; }
 .award .citation { text-align: left; font-size: 18px; line-height: 1.5; color: rgba(255, 255, 255, 0.9); }
 .you { display: inline-block; margin-bottom: 6px; padding: 4px 12px; border-radius: 99px; background: var(--gold); color: #2a1604; font-weight: 800; font-size: 14px; }
 .award-body { animation: fadeup 0.7s 0.25s ease both; }
-.recap-list { display: grid; gap: 10px; margin-top: 18px; text-align: left; }
+.recap-layout { display: grid; gap: 16px; text-align: left; }
+.recap-card .lead { margin-top: 14px; }
+.recap-list { display: grid; gap: 10px; text-align: left; }
 @media (min-width: 900px) {
-  .recap-list { grid-template-columns: 1fr 1fr; gap: 14px; }
-  .recap-list .notice { grid-column: 1 / -1; }
+  .recap-layout { grid-template-columns: 5fr 6fr; gap: 24px; align-items: start; }
+  .recap-card { position: sticky; top: 28px; padding: 32px; }
 }
 .recap-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 16px; background: rgba(10, 6, 34, 0.38); }
 .recap-item b { display: block; font-size: 18px; }
@@ -186,4 +190,12 @@ textarea.input { resize: none; min-height: 132px; line-height: 1.4; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Width limits */
+.display { text-wrap: balance; }
+.stage > .btn { display: flex; width: 100%; max-width: 340px; margin-left: auto; margin-right: auto; }
+@media (min-width: 900px) {
+  .col.wide { max-width: min(960px, 92vw); }
+  .stage .award-layout .trophy img { transform: scale(1.45); }
 }

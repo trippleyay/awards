@@ -51,7 +51,7 @@ export function Ceremony({ room, meId, token, onRoom, onLeave }: Props) {
   if (step === -1) {
     return (
       <main className="col stage">
-        <div className="trophy" style={{ marginBottom: 0 }}>
+        <div className="trophy">
           <img src={TROPHY} alt="" />
         </div>
         <h1 className="display" style={{ marginTop: 8 }}>The awards are in</h1>
@@ -110,43 +110,47 @@ export function Ceremony({ room, meId, token, onRoom, onLeave }: Props) {
   }
 
   return (
-    <main className="col wide">
-      <div className="glass card" style={{ textAlign: "center" }}>
-        <h2 className="display">{room.teamName}</h2>
-        {room.recap && <p className="lead" style={{ margin: "14px auto 0", maxWidth: "42ch" }}>{room.recap}</p>}
-      </div>
-      <div className="recap-list">
-        {awards.map((a) => (
-          <div className="recap-item glass" key={a.memberId}>
-            <div>
-              <b>{a.name}</b>
-              <span>{a.title}</span>
-            </div>
-            <button className="btn ghost small" onClick={() => void save(a)} disabled={busy !== null}>
-              {busy === a.memberId ? "Creating" : "Save card"}
-            </button>
+    <main className="col recap-page">
+      <div className="recap-layout">
+        <div className="glass card recap-card">
+          <h2 className="display">{room.teamName}</h2>
+          {room.recap && <p className="lead">{room.recap}</p>}
+        </div>
+        <div className="recap-side">
+          <div className="recap-list">
+            {awards.map((a) => (
+              <div className="recap-item glass" key={a.memberId}>
+                <div>
+                  <b>{a.name}</b>
+                  <span>{a.title}</span>
+                </div>
+                <button className="btn ghost small" onClick={() => void save(a)} disabled={busy !== null}>
+                  {busy === a.memberId ? "Creating" : "Save card"}
+                </button>
+              </div>
+            ))}
+            {room.missed.length > 0 && (
+              <div className="notice">Missed the ceremony: {room.missed.join(", ")}</div>
+            )}
           </div>
-        ))}
-        {room.missed.length > 0 && (
-          <div className="notice">Missed the ceremony: {room.missed.join(", ")}</div>
-        )}
+          {error && <p className="error" role="alert">{error}</p>}
+          <div className="row">
+            <button className="btn ghost" onClick={() => setStep(0)}>
+              Watch again
+            </button>
+            {isHost && (
+              <button className="btn ghost" onClick={() => void reopen()} disabled={busy !== null}>
+                {busy === "reopen" ? "Reopening" : "Reopen the room"}
+              </button>
+            )}
+          </div>
+          <p style={{ textAlign: "center", marginTop: 16 }}>
+            <button className="linkbtn" onClick={onLeave}>
+              Leave room
+            </button>
+          </p>
+        </div>
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
-      <div className="row">
-        <button className="btn ghost" onClick={() => setStep(0)}>
-          Watch again
-        </button>
-        {isHost && (
-          <button className="btn ghost" onClick={() => void reopen()} disabled={busy !== null}>
-            {busy === "reopen" ? "Reopening" : "Reopen the room"}
-          </button>
-        )}
-      </div>
-      <p style={{ textAlign: "center", marginTop: 16 }}>
-        <button className="linkbtn" onClick={onLeave}>
-          Leave room
-        </button>
-      </p>
     </main>
   );
 }
